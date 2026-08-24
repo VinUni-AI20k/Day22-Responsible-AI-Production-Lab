@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "student_name": "Nguyễn Quang Huy",
+    "student_id": "2A202601873",
+    "group_id": "2A202601873-individual-provisional",
+    "submitted_at": "2026-08-24T12:02:35+07:00"
+  },
+  "industry": "education-ai-tutor",
+  "product_context": {
+    "product_name": "Source-Checked Study Copilot",
+    "product_stage": "discovery",
+    "problem_statement": "Students need fast explanations and study assistance, but ungrounded AI answers can sound authoritative and cause learners to internalize incorrect information or rely on automation without sufficient verification.",
+    "target_users": [
+      "secondary and university learners",
+      "educators who review source-grounded study support",
+      "learning-support operators"
+    ],
+    "value_hypothesis": "If explanations are grounded in approved or public learning sources, expose citations and uncertainty, and preserve learner effort through hint-first support, students can study faster while retaining the ability to verify claims and solve similar problems without the Copilot.",
+    "in_scope": [
+      "source-grounded concept explanations",
+      "study summaries with links back to source passages",
+      "practice-question generation and revision prompts",
+      "hint-first tutoring that asks for an attempt before revealing a worked solution",
+      "uncertainty disclosure and fallback to source material or educator support"
+    ],
+    "non_goals": [
+      "official grading or automated pass/fail decisions",
+      "admission, student ranking, or disciplinary decisions",
+      "proctoring or academic misconduct determination",
+      "clinical diagnosis or mental-health counselling",
+      "legal advice or autonomous high-stakes decisions"
+    ],
+    "user_journey_moment": "During independent study, after a learner asks for an explanation or practice help and before the learner uses the answer in coursework or assessment.",
+    "target_launch_or_review_date": "2026-09-30",
+    "automation_level": "decision-support",
+    "fallback_experience": "When grounding is insufficient, the Copilot labels the claim unverified, does not present it as an answer, and routes the learner to the original course or approved public sources. For higher-risk questions it offers educator or manual-support escalation. If AI is paused, learners retain access to their source library, notes, and ordinary study workflow, so loss of AI functionality does not block core study access.",
+    "decision_reversibility": "partially-reversible"
+  },
+  "system_profile": {
+    "purpose": "Provide source-checked explanations and practice support that help learners understand course concepts without replacing educator judgment, learner verification, or official academic processes.",
+    "user_groups": [
+      "learners",
+      "educators",
+      "learning-support operators",
+      "responsible AI and privacy reviewers"
+    ],
+    "decision_impact": "The Copilot can influence what a learner believes, studies, cites, or practices, but it must not make official grading, admission, ranking, discipline, proctoring, clinical, legal, or other autonomous high-stakes decisions.",
+    "data_types": [
+      "learner prompts and optional study preferences",
+      "approved, public, or course-provided learning materials",
+      "source metadata, citations, and retrieval records",
+      "minimal safety and quality logs with retention limits",
+      "optional feedback and escalation records"
+    ],
+    "deployment_context": "Discovery-stage evaluation with synthetic or consented test data, approved source collections, educator review, and no production decision rights. Any later pilot must complete legal, privacy, safety, learning-outcome, and human-oversight gates first.",
+    "target_markets": [
+      "Vietnam",
+      "European Union"
+    ],
+    "system_boundary": {
+      "model": "An unselected LLM service may draft explanations and hints; the provider and model are not fixed at discovery, and model output remains probabilistic and may be wrong.",
+      "application": "A Study Copilot interface combines retrieval from approved or public sources, claim-level citations, source freshness checks, uncertainty and abstention, hint-first tutoring, learner feedback, escalation, and auditable quality logs.",
+      "people": [
+        "learners who receive and verify study support",
+        "educators who review escalations and source quality",
+        "support operators who pause unsafe behavior",
+        "product owner accountable for scope and release",
+        "independent safety and privacy reviewers"
+      ],
+      "vendors": [
+        "No external AI vendor is fixed for this discovery-stage review; any model, retrieval, analytics, or hosting vendor requires change review before use."
+      ],
+      "upstream_inputs": [
+        "learner prompts and attempted reasoning",
+        "approved, public, or course-provided learning materials",
+        "source metadata, dates, and permitted-use status",
+        "system instructions, safety policy, and non-goal boundaries"
+      ],
+      "downstream_decisions": [
+        "the learner decides whether and how to use an explanation after checking sources",
+        "the learner may change study behavior or ask an educator for help",
+        "an educator or support reviewer may receive an escalation and pause the feature",
+        "no official grading, admission, discipline, ranking, proctoring, clinical, legal, or autonomous high-stakes decision is permitted"
+      ]
+    }
+  },
+  "industry_risk_snapshot": {
+    "harm_severity": 4,
+    "high_stakes": 3,
+    "sensitive_data": 3,
+    "affected_scale": 4,
+    "human_review_need": 5,
+    "rationale": "Incorrect or weakly grounded explanations can create durable misconceptions and opportunity loss, while over-reliance can reduce independent learning. The product is not allowed to make official education decisions, which limits direct stakes, but student prompts may contain sensitive educational or personal context and a successful service could reach many learners. Human review is needed for source quality, high-risk questions, incidents, and any scope change; these are triage ratings rather than a legal classification."
+  },
+  "legal_classification": {
+    "vietnam": {
+      "status": "uncertain-requires-legal-review",
+      "rationale": "The Government portal records Vietnam AI Law 134/2025/QH15 as effective on 2026-03-01 and Personal Data Protection Law 91/2025/QH15 as effective on 2026-01-01. This discovery design has not yet mapped its exact processing, learner age context, cross-border vendor arrangements, retention, or implementing classifications, so counsel must confirm the applicable duties before any pilot.",
+      "source_ids": [
+        "SRC-01",
+        "SRC-02"
+      ]
+    },
+    "eu": {
+      "status": "uncertain-requires-legal-review",
+      "rationale": "The EU AI Act lists specified education systems for admission, learning-outcome evaluation, education-level access, or test misconduct monitoring as high-risk, while this product explicitly excludes those decisions. Whether a particular deployment materially steers learning and which provider or deployer duties apply still depend on the final workflow; GDPR data-processing and learner-rights analysis is also outstanding.",
+      "source_ids": [
+        "SRC-03",
+        "SRC-04"
+      ]
+    },
+    "other_markets": "No other market is in the current scope; every expansion requires a separate privacy, education, accessibility, consumer-protection, and AI-law review.",
+    "legal_review_required": true
+  },
+  "product_metrics": {
+    "success_kpi": "In a blinded discovery evaluation, at least 80% of sampled learners rate source-grounded explanations as useful and can answer a delayed concept check without AI at least as well as the control baseline.",
+    "risk_kri": "Claim-level unsupported or materially incorrect answer rate on a pre-specified benchmark is at most 2%, with confidence intervals reported by subject, language, and learner group.",
+    "guardrail_metric": "Zero official grading, admission, discipline, proctoring, or academic-misconduct decisions are made from Copilot output; any observed scope violation pauses the evaluation.",
+    "review_cadence": "Weekly during discovery evaluation; before any model, vendor, data, market, or scope change; and within 24 hours of an incident, repeated threshold breach, or educator escalation."
+  },
+  "release_decision": {
+    "accountable_product_owner": "Education Product Owner",
+    "risk_acceptance_owner": "Responsible AI and Privacy Review Board",
+    "independent_reviewer": "Independent education-safety and legal reviewer",
+    "decision": "research-only",
+    "release_blockers": [
+      "GAP-01: claim-level grounding and source-evidence evaluation is not yet complete",
+      "GAP-02: learning-preservation and hint-first guardrail evaluation is not yet complete",
+      "GAP-03: Vietnam and EU legal/privacy classification is not yet signed",
+      "GAP-04: non-goal enforcement and scope-abuse tests are not yet evidenced",
+      "GAP-06: operational fallback, escalation, and pause rehearsal is not yet evidenced"
+    ],
+    "release_conditions": [
+      "complete a pre-registered grounding and learning-outcome evaluation with subgroup reporting",
+      "demonstrate hint-first behavior and unassisted delayed concept checks",
+      "obtain signed Vietnam/EU legal and privacy assessment before any pilot",
+      "pass tests showing no path to official grading, admission, discipline, proctoring, or misconduct decisions",
+      "rehearse fallback, educator escalation, incident logging, pause, and recovery with named owners"
+    ],
+    "next_review_trigger": "Review before the 2026-09-30 discovery gate and immediately after any grounding-rate breach, learner harm report, model/vendor/data/scope change, new market, or proposed use in an official education decision.",
+    "residual_risk_rationale": "Research-only status limits exposure, but it does not remove the risk that learners trust fluent errors, copy answers, disclose sensitive context, or experience unequal quality. The residual risk is acceptable only for controlled evaluation with consented or synthetic data, source citations, human review, immediate pause authority, and no production or official decision rights."
+  }
+}

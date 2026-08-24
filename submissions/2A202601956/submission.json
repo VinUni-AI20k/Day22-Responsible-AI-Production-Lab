@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "student_name": "Nguyen Quang Son",
+    "student_id": "2A202601956",
+    "group_id": "<FILL>",
+    "submitted_at": "2026-08-24T14:30:00+07:00"
+  },
+  "industry": "media-news-social-political-assistant",
+  "product_context": {
+    "product_name": "NewsDigest Reader Assistant",
+    "product_stage": "pilot",
+    "problem_statement": "Readers of our digital newsroom face information overload: long-form investigative and political articles take 15-30 minutes to read, so many readers skim only the headline and share stories they have not read, which spreads partial or out-of-context information and erodes trust in the newsroom.",
+    "target_users": [
+      "Casual readers of the publisher website and mobile app",
+      "Subscribers who follow politics, policy and investigative coverage",
+      "Newsroom audience team that monitors engagement and correction requests"
+    ],
+    "value_hypothesis": "A citation-linked summary generated only from the published article text lets a reader judge relevance within 60 seconds instead of skimming headlines; success is observed if article completion rate rises by at least 20% among summary users while correction requests per 100k article views do not increase.",
+    "in_scope": [
+      "Summaries and reader questions answered strictly from the full text of editorially published articles",
+      "Every summary sentence linked back to the source paragraph it restates",
+      "Explicit refusal when a question cannot be answered from the article text alone",
+      "Weekly editorial sampling review of summary quality plus an on-call kill switch"
+    ],
+    "non_goals": [
+      "Generating original news articles, headlines or opinion content",
+      "Answering questions using any source other than the opened article (no web browsing)",
+      "Publishing summaries outside the standard editor-approved article pipeline",
+      "Personalizing political content or optimizing for persuasion or engagement maximization"
+    ],
+    "user_journey_moment": "After opening a long-form article, the reader taps 'Summary' or types a question in the side panel; the assistant returns a grounded digest whose sentences cite the paragraphs they restate.",
+    "target_launch_or_review_date": "2026-10-30",
+    "automation_level": "recommendation",
+    "fallback_experience": "If the assistant errors, is paused, or output fails the grounding check, the UI hides the summary panel and shows only the full editor-approved article; the on-call product owner can disable the feature globally with a kill switch, and no article is ever shown without its human-edited text.",
+    "decision_reversibility": "partially-reversible"
+  },
+  "system_profile": {
+    "purpose": "Summarize editorially published news articles and answer reader questions grounded strictly in each article's own text, helping readers judge relevance and context faster without ever replacing the human-edited article.",
+    "user_groups": [
+      "Casual readers of the publisher website and mobile app",
+      "Subscribers who follow politics, policy and investigative coverage",
+      "Newsroom editors who review sampled summary quality"
+    ],
+    "decision_impact": "Per interaction the stakes look low, but the assistant influences which stories readers trust, finish and share; on political and policy topics it therefore shapes individual civic judgment and aggregate public opinion, so an inaccurate or one-sided summary can mislead far beyond the single session.",
+    "data_types": [
+      "Full text of editor-approved articles from the publisher CMS (public newsroom content)",
+      "Reader questions typed into the side panel",
+      "Aggregate usage telemetry such as summary opens, completion rate and refusal counts, stored without advertising identifiers"
+    ],
+    "deployment_context": "Server-side service inside the publisher's existing website and mobile apps, generating summaries on request within the article page for readers in Vietnam; behind a feature flag with a global kill switch operated by the on-call product owner.",
+    "target_markets": ["Vietnam"],
+    "system_boundary": {
+      "model": "Third-party large language model accessed through a managed inference API, prompted zero-shot for extractive-style summarization and article-scoped question answering; no fine-tuning on reader data.",
+      "application": "Summary panel and Q&A box embedded in the article page, a grounding checker that blocks any summary sentence without a matching source paragraph, refusal flow for unanswerable questions, and an internal admin console with the kill switch.",
+      "people": [
+        "Readers who consume summaries and ask questions",
+        "Reporters and editors whose published articles are summarized",
+        "Newsroom editors who review sampled summary quality weekly",
+        "On-call product owner who operates the kill switch and owns incident response"
+      ],
+      "vendors": [
+        "Managed LLM inference API provider",
+        "Cloud hosting and CDN provider"
+      ],
+      "upstream_inputs": [
+        "Editor-approved article text from the content management system",
+        "Free-text questions entered by readers at runtime"
+      ],
+      "downstream_decisions": [
+        "Reader decides whether to read the full article, what to believe about the topic, and whether to share it",
+        "Readers cite or repost the story on social platforms where corrections rarely reach them",
+        "Audience team uses engagement analytics to decide which coverage gets promoted"
+      ]
+    }
+  },
+  "industry_risk_snapshot": {
+    "harm_severity": 4,
+    "high_stakes": 4,
+    "sensitive_data": 2,
+    "affected_scale": 4,
+    "human_review_need": 4,
+    "rationale": "harm_severity=4: an inaccurate or one-sided summary of investigative or political coverage can damage the reputation of people described in articles and distort readers' civic judgment; no physical-safety exposure exists, and retraction is possible but slow once text spreads. high_stakes=4: output feeds decisions about what citizens believe, discuss and share on policy and election topics, even though any single reading session appears low-stakes. sensitive_data=2: inputs are public newsroom text plus aggregate telemetry stored without advertising identifiers; the residual concern is readers pasting personal details into free-text questions. affected_scale=4: every reader of a national newsroom app can see a flawed summary and re-sharing amplifies it beyond our surfaces, although the pilot feature flag currently caps reach. human_review_need=4: summaries publish automatically inside a recommendation-level feature, so weekly editorial sampling, the paragraph-grounding checker and the kill switch are mandatory controls rather than optional reviews. These scores are a triage aid for prioritizing controls, not a legal classification."
+  },
+  "legal_classification": {
+    "vietnam": {
+      "status": "uncertain-requires-legal-review",
+      "rationale": "The product generates summaries of political and investigative news for the Vietnamese market, so its duties under the new Law on AI 134/2025/QH15 and the personal-data regime must be mapped article by article against Decision 33/2026 high-risk categories; without that mapping no confident class can be asserted, especially given election-related content sensitivity.",
+      "source_ids": ["SRC-06"]
+    },
+    "eu": {
+      "status": "limited-transparency",
+      "rationale": "As a deployer of a generative summarization feature outside the Annex III domains, the primary duty is transparency: readers must be told they are reading AI output and generated content carries machine-readable marking under Article 50, while GPAI model-level obligations sit with the vendor; this class is provisional until counsel confirms scope at expansion.",
+      "source_ids": ["SRC-07"]
+    },
+    "other_markets": "Not assessed in this pilot; any expansion beyond Vietnam would trigger a fresh classification per market before launch.",
+    "legal_review_required": true
+  },
+  "product_metrics": {
+    "success_kpi": "Article completion rate among readers who use the summary panel rises by at least 20% versus matched control within 8 weeks of pilot launch, without any drop in average time-on-article below 90 seconds.",
+    "risk_kri": "Correction requests per 100k summary views stay at or below 2 per week, and first-pass grounding pass rate stays at or above 97% per daily batch.",
+    "guardrail_metric": "Hard limit: 0 published summaries may contain a sentence without a matching source paragraph, and 0 verified impersonation or manipulation reports are tolerated on election-related content; neither limit may be traded off against the success KPI.",
+    "review_cadence": "Weekly editorial audit of a random 5% summary sample every Tuesday; monthly KPI/KRI review with the audience team; immediate ad-hoc review triggered by any verified incident, model or vendor change, new market or content-type expansion, or the start of an official campaign window."
+  },
+  "release_decision": {
+    "accountable_product_owner": "Digital Product Owner for Reader Experience",
+    "risk_acceptance_owner": "Editor-in-Chief",
+    "independent_reviewer": "Independent responsible-AI reviewer from the corporate standards board who sits outside the newsroom and product teams",
+    "decision": "conditional-go",
+    "release_blockers": [
+      "GAP-01: Paragraph-grounding gate enforced on every published summary",
+      "GAP-02: Election-window summarization policy approved and active",
+      "GAP-03: Vendor training-data licensing attestation plus IP indemnification signed"
+    ],
+    "release_conditions": [
+      "Condition 1 - Owner: Product Owner - Evidence: monitoring dashboard shows four consecutive weeks of grounding pass rate at or above 97% before rollout expands beyond 10% of traffic.",
+      "Condition 2 - Owner: Head of Trust & Safety - Evidence: signed election-window policy and completed editor drill exercised in a tabletop simulation before the next declared campaign period.",
+      "Condition 3 - Owner: Legal Counsel - Evidence: executed vendor addendum covering licensing disclosure and indemnification filed in the procurement register before any new model version ships.",
+      "Condition 4 - Owner: Independent Reviewer - Evidence: written sign-off that guardrail metrics, kill-switch drill results and correction-latency logs were inspected within 30 days of each expansion step."
+    ],
+    "next_review_trigger": "Scheduled full review on 2026-11-30, or immediately upon any verified misinformation incident reaching external audiences, a grounding pass rate below 95% for two consecutive days, a change of LLM vendor or major model version, or entry into an official election campaign window in Vietnam.",
+    "residual_risk_rationale": "Residual hallucination and misuse risks remain because grounding and editorial sampling reduce but cannot eliminate model errors, and synthetic political content can originate entirely outside our surfaces as CASE-01 shows; the Editor-in-Chief accepts this bounded residual risk because summaries never replace the edited article, hard guardrails stop known failure classes, and the kill switch caps blast radius during the capped-traffic pilot."
+  }
+}

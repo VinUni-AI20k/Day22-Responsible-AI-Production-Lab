@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "student_name": "Trần Dương Tuấn",
+    "student_id": "2A202601271",
+    "group_id": "GROUP-HEALTH-01",
+    "submitted_at": "2026-08-26T12:00:00+07:00"
+  },
+  "industry": "healthcare-assistant",
+  "product_context": {
+    "product_name": "AI Symptom Triage Assistant",
+    "product_stage": "pilot",
+    "problem_statement": "Patients often cannot accurately assess urgency of symptoms and may delay care for serious conditions or overcrowd emergency services for minor issues.",
+    "target_users": ["patients", "primary care clinics", "emergency departments"],
+    "value_hypothesis": "Decision support can guide patients to appropriate care levels and reduce unnecessary emergency visits while ensuring critical cases are escalated.",
+    "in_scope": ["symptom assessment", "care level recommendation", "urgency classification", "appointment scheduling assistance"],
+    "non_goals": ["diagnosis", "prescription", "replacement of medical professionals", "treatment decisions"],
+    "user_journey_moment": "After patient reports symptoms and before any clinical intervention",
+    "target_launch_or_review_date": "2026-12-01",
+    "automation_level": "decision-support",
+    "fallback_experience": "When the assistant is unavailable or confidence is low, patients receive a prompt to contact their primary care provider or call emergency services based on symptom severity.",
+    "decision_reversibility": "hard-to-reverse"
+  },
+  "system_profile": {
+    "purpose": "Assess reported symptoms and recommend appropriate care level (self-care, telehealth, urgent care, emergency) based on clinical decision trees and clinical knowledge.",
+    "user_groups": ["patients seeking care guidance", "clinic staff", "emergency department triage nurses"],
+    "decision_impact": "The recommendation influences care-seeking behavior and healthcare resource allocation but does not replace professional medical judgment or make final triage decisions.",
+    "data_types": ["symptom descriptions", "medical history", "demographics", "vital signs if provided", "current medications"],
+    "deployment_context": "A hospital network provides the assistant through a patient portal and clinic check-in kiosks for non-emergency care routing.",
+    "target_markets": ["Vietnam", "European Union"],
+    "system_boundary": {
+      "model": "clinical decision support model and structured symptom questionnaires",
+      "application": "patient portal mobile app and clinic kiosk interface",
+      "people": ["patients", "primary care staff", "triage nurses", "supervising physicians"],
+      "vendors": ["healthcare AI vendor", "EHR integration provider", "telemedicine platform"],
+      "upstream_inputs": ["patient-reported symptoms", "medical history", "clinical guidelines", "EHR data"],
+      "downstream_decisions": ["self-care recommendation", "telehealth referral", "urgent care scheduling", "emergency escalation"]
+    }
+  },
+  "industry_risk_snapshot": {
+    "harm_severity": 5,
+    "high_stakes": 5,
+    "sensitive_data": 5,
+    "affected_scale": 4,
+    "human_review_need": 5,
+    "rationale": "Healthcare decisions directly affect physical wellbeing and can result in death if critical symptoms are under-triaged. Medical data is highly sensitive under GDPR and Vietnamese law. Errors at scale can overwhelm emergency services or delay life-saving interventions."
+  },
+  "legal_classification": {
+    "vietnam": {
+      "status": "uncertain-requires-legal-review",
+      "rationale": "The AI Law 134/2025/QH15 and Decision 33/2026/QD-TTg high-risk list must be reviewed to determine whether clinical decision support for symptom triage meets high-risk classification criteria.",
+      "source_ids": ["SRC-04", "SRC-05"]
+    },
+    "eu": {
+      "status": "high-risk",
+      "rationale": "AI systems intended to make health diagnoses or triage decisions fall under EU AI Act Annex III high-risk category. The applicable obligations and timeline require current legal review.",
+      "source_ids": ["SRC-06"]
+    },
+    "other_markets": "United States FDA SaMD regulations and state medical board guidelines require separate compliance review.",
+    "legal_review_required": true
+  },
+  "product_metrics": {
+    "success_kpi": "At least 90% of users receive appropriate care-level recommendations within 30 seconds of completing symptom assessment.",
+    "risk_kri": "Critical symptom under-triage rate remains below 0.1% in monthly audits; emergency department diversion rate for non-emergency cases increases by at least 10%.",
+    "guardrail_metric": "Any system downtime or low-confidence output defaults to human escalation with zero self-care recommendations issued automatically.",
+    "review_cadence": "Monthly safety review and before any model update, new clinical guideline integration, or expansion to new patient populations."
+  },
+  "release_decision": {
+    "accountable_product_owner": "Healthcare Digital Product Owner",
+    "risk_acceptance_owner": "Chief Medical Officer",
+    "independent_reviewer": "Clinical Safety and Ethics Committee",
+    "decision": "research-only",
+    "release_blockers": [
+      "GAP-01: Vietnam legal classification not confirmed",
+      "GAP-02: EU AI Act compliance requirements not assessed",
+      "GAP-03: Clinical safety validation not completed",
+      "GAP-04: Vietnam legal classification not confirmed"
+    ],
+    "release_conditions": [
+      "All critical symptom under-triage cases reviewed and signed off by supervising physician",
+      "Patient-facing disclaimers approved by legal and medical affairs",
+      "Escalation workflow tested and documented"
+    ],
+    "next_review_trigger": "On any patient safety incident, model update, or 2026-10-31 whichever comes first.",
+    "residual_risk_rationale": "The assistant is limited to decision support with mandatory human escalation for high-urgency cases. No diagnostic or treatment decisions are made autonomously. All recommendations include prominent disclaimers that they do not replace professional medical advice."
+  }
+}
